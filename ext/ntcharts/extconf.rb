@@ -44,26 +44,17 @@ end
 
 go_lib_path = File.join(go_lib_dir, "libntcharts.a")
 
+# Preview Rubies look up `ruby_abi_version` in every extension they load.
+ruby_abi_check = have_macro("RUBY_ABI_VERSION", "ruby.h")
+
 $LDFLAGS << " -L#{go_lib_dir}"
 $INCFLAGS << " -I#{go_lib_dir}"
 
 case RbConfig::CONFIG["host_os"]
 when /darwin/
-  # Development and preview Rubies (RUBY_PATCHLEVEL == -1) define `ruby_abi_version` in every
-  # extension and refuse to load one that does not export it, so keep it visible when present.
-  # Checked before the export list is added, since mkmf's checks link with $LDFLAGS.
-  ruby_dln_check_abi = checking_for("ruby_abi_version") do
-    try_compile(<<~C)
-      #include <ruby.h>
-      #ifndef RUBY_DLN_CHECK_ABI
-      #error ruby_abi_version is not defined for this Ruby
-      #endif
-    C
-  end
-
   $LDFLAGS << " -Wl,-load_hidden,#{go_lib_path}"
   $LDFLAGS << " -Wl,-exported_symbol,_Init_ntcharts"
-  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version" if ruby_dln_check_abi
+  $LDFLAGS << " -Wl,-exported_symbol,_ruby_abi_version" if ruby_abi_check
   $LDFLAGS << " -framework CoreFoundation -framework Security -framework SystemConfiguration"
   $LDFLAGS << " -lresolv"
 when /linux/
