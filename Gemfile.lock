@@ -17,8 +17,8 @@ GEM
     json (2.18.0)
     language_server-protocol (3.17.0.5)
     lint_roller (1.1.0)
-    maxitest (7.1.0)
-      minitest (>= 6.0.0, < 6.1.0)
+    maxitest (7.2.1)
+      minitest (>= 6.0.0, < 6.2.0)
     minitest (6.0.1)
       prism (~> 1.5)
     parallel (1.27.0)
@@ -80,4 +80,4 @@ DEPENDENCIES
   rubocop (~> 1.21)
 
 BUNDLED WITH
-   2.7.2
+  4.1.4

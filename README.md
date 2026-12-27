@@ -292,7 +292,7 @@ Available on `Linechart`, `Wavelinechart`, `Streamlinechart`, `Timeserieslinecha
 
 **Requirements:**
 - Go 1.23+
-- Ruby 3.2+
+- Ruby 3.3+
 
 **Install dependencies:**
 
